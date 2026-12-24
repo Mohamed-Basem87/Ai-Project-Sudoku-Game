@@ -1,10 +1,9 @@
-import heapq
-
 from A_star_algorithm import a_star_search
 from Breadth_First_Search import bfs
 from Depth_First_Search import DFS
 from genetic_search import genetic_solve
 from greedy_search import greedy_solve
+from uniform_cost_search import ucs
 
 DIGITS = set(range(1, 10))
 
@@ -75,17 +74,7 @@ def _solve_astar(board, on_event, settings):
 
 
 def _solve_ucs(board, on_event, settings):
-    # Each neighbor fills one more cell, so no board can be reached twice.
-    frontier = [(0, board)]
-    while frontier:
-        cost, grid = heapq.heappop(frontier)
-        if on_event:
-            on_event({"board": grid})
-        if _is_goal(grid):
-            return grid
-        for neighbor in _get_neighbors(grid):
-            heapq.heappush(frontier, (cost + 1, neighbor))
-    return None
+    return ucs(board, _get_neighbors, _is_goal, on_event)
 
 
 _ALGORITHMS = {
