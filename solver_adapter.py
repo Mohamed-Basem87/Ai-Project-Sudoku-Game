@@ -2,7 +2,7 @@ import heapq
 
 from A_star_algorithm import a_star_search
 from Breadth_First_Search import bfs
-from dfs_search import DFS
+from Depth_First_Search import DFS
 from genetic_search import genetic_solve
 from greedy_search import greedy_solve
 
