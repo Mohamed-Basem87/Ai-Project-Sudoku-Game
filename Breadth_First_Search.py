@@ -1,7 +1,5 @@
 from collections import deque
-
-
-def bfs(start, get_neighbors, is_goal):
+def bfs(start, get_neighbors, is_goal, on_event=None):
     visited = []
     queue = deque([[start]])
 
@@ -12,6 +10,8 @@ def bfs(start, get_neighbors, is_goal):
         if state in visited:
             continue
         visited.append(state)
+        if on_event is not None:
+            on_event({"board": [row[:] for row in state]})
 
         if is_goal(state):
             return path, visited
@@ -19,5 +19,4 @@ def bfs(start, get_neighbors, is_goal):
         for neighbor in get_neighbors(state):
             if neighbor not in visited:
                 queue.append(path + [neighbor])
-
     return None, visited  # مفيش حل
