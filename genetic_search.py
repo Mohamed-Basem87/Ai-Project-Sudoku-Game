@@ -1,5 +1,4 @@
 import random
-from copy import deepcopy
 
 def count_conflicts(board):
     conflicts = 0
@@ -82,18 +81,12 @@ def genetic_solve(
     ]
 
     elite_count = max(1, population_size // 10)
-    best_board = None
-    best_score = float("inf")
 
     for generation in range(1, max_generations + 1):
 
         population.sort(key=count_conflicts)
         current_best = population[0]
         current_score = count_conflicts(current_best)
-
-        if current_score < best_score:
-            best_score = current_score
-            best_board = deepcopy(current_best)
 
         solved = is_valid_solution(current_best, puzzle)
 
@@ -102,17 +95,15 @@ def genetic_solve(
                 "type": "generation",
                 "generation": generation,
                 "best_fitness": current_score,
-                "best_board": deepcopy(current_best),
+                "best_board": current_best,
                 "solved": solved,
             })
 
         if solved:
-            return deepcopy(current_best)
+            return current_best
 
         # Keep the best candidates
-        next_population = [
-            deepcopy(board) for board in population[:elite_count]
-        ]
+        next_population = population[:elite_count]
 
         # Generate the remaining population
         while len(next_population) < population_size:
